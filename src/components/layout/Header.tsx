@@ -14,9 +14,7 @@ export const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
 
-  const isActiveRoute = (path: string) => {
-    return location.pathname === path;
-  };
+  const isActiveRoute = (path: string) => location.pathname === path;
 
   const navigationItems = [
     { name: "Home", path: "/" },
@@ -41,43 +39,38 @@ export const Header = () => {
       ]
     },
     { name: "Blog", path: "/blog" },
-    { 
-      name: "Pages", 
-      path: "/pages",
-      subItems: [
-        { name: "Contact", path: "/contact" },
-        { name: "About", path: "/about" },
-        { name: "Services", path: "/services" },
-      ]
-    },
+   
   ];
 
   return (
-    <motion.header 
-      className="fixed top-0 left-0 right-0 z-50 bg-primary/95 backdrop-blur-sm border-b border-white/10"
+    <motion.header
+      className="fixed top-0 left-0 right-0 z-50 bg-primary/95 backdrop-blur-sm border-b border-white/10 overflow-x-hidden"
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
     >
-      <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between py-4">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between py-3 md:py-4">
           {/* Logo */}
-          <motion.div initial={{ opacity: 0, x: -40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }}>
+          <motion.div
+            initial={{ opacity: 0, x: -40 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6 }}
+            className="flex-shrink-0 max-w-[70%] sm:max-w-[50%]"
+          >
             <Link to="/" className="flex items-center space-x-2">
-              <div className="flex items-center">
-                <Building className="h-9 w-9 text-construction-orange" />
-                <span className="ml-2 text-3xl font-extrabold text-white tracking-wide">
-                  Dhanashree<span className="text-construction-orange">Construction</span>
-                </span>
-              </div>
+              <Building className="h-8 w-8 sm:h-9 sm:w-9 text-construction-orange flex-shrink-0" />
+              <span className="ml-2 text-xl sm:text-2xl md:text-3xl font-extrabold text-white tracking-wide whitespace-nowrap sm:whitespace-normal">
+                Dhanashree<span className="text-construction-orange">Construction</span>
+              </span>
             </Link>
           </motion.div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-8">
+          <nav className="hidden lg:flex items-center space-x-6 xl:space-x-8 flex-wrap">
             {navigationItems.map((item, i) => (
-              <motion.div 
-                key={item.name} 
+              <motion.div
+                key={item.name}
                 className="relative"
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -86,8 +79,8 @@ export const Header = () => {
                 {item.subItems ? (
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <Button 
-                        variant="ghost" 
+                      <Button
+                        variant="ghost"
                         className="text-lg font-medium text-white hover:text-construction-orange hover:bg-transparent flex items-center space-x-1 relative group"
                       >
                         <span>{item.name}</span>
@@ -98,7 +91,7 @@ export const Header = () => {
                     <DropdownMenuContent className="bg-white border border-gray-200 shadow-lg">
                       {item.subItems.map((subItem) => (
                         <DropdownMenuItem key={subItem.name} asChild>
-                          <Link 
+                          <Link
                             to={subItem.path}
                             className="w-full px-4 py-2 text-gray-700 hover:text-construction-orange hover:bg-gray-50 transition-colors"
                           >
@@ -112,7 +105,7 @@ export const Header = () => {
                   <Link
                     to={item.path}
                     className={`relative text-lg font-medium text-white hover:text-construction-orange transition-colors duration-200 group ${
-                      isActiveRoute(item.path) ? 'text-construction-orange' : ''
+                      isActiveRoute(item.path) ? "text-construction-orange" : ""
                     }`}
                   >
                     {item.name}
@@ -124,15 +117,15 @@ export const Header = () => {
           </nav>
 
           {/* Contact Button & Mobile Menu Toggle */}
-          <motion.div 
-            className="flex items-center space-x-4"
-            initial={{ opacity: 0, x: 40 }} 
-            animate={{ opacity: 1, x: 0 }} 
+          <motion.div
+            className="flex items-center space-x-3 sm:space-x-4"
+            initial={{ opacity: 0, x: 40 }}
+            animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <Button 
+            <Button
               asChild
-              className="hidden lg:inline-flex btn-construction text-lg px-6 py-3"
+              className="hidden lg:inline-flex btn-construction text-lg px-4 sm:px-6 py-2 sm:py-3 whitespace-nowrap"
             >
               <Link to="/contact">Contact Us</Link>
             </Button>
@@ -150,32 +143,32 @@ export const Header = () => {
         {/* Mobile Navigation */}
         <AnimatePresence>
           {isMobileMenuOpen && (
-            <motion.div 
+            <motion.div
               className="lg:hidden py-4 border-t border-white/10"
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.3 }}
             >
-              <nav className="flex flex-col space-y-4">
+              <nav className="flex flex-col space-y-3 sm:space-y-4">
                 {navigationItems.map((item) => (
-                  <div key={item.name}>
+                  <div key={item.name} className="w-full">
                     <Link
                       to={item.path}
                       className={`block text-lg text-white hover:text-construction-orange transition-colors duration-200 ${
-                        isActiveRoute(item.path) ? 'text-construction-orange' : ''
+                        isActiveRoute(item.path) ? "text-construction-orange" : ""
                       }`}
                       onClick={() => setIsMobileMenuOpen(false)}
                     >
                       {item.name}
                     </Link>
                     {item.subItems && (
-                      <div className="ml-4 mt-2 space-y-2">
+                      <div className="ml-4 mt-2 space-y-1 sm:space-y-2">
                         {item.subItems.map((subItem) => (
                           <Link
                             key={subItem.name}
                             to={subItem.path}
-                            className="block text-gray-300 hover:text-construction-orange text-base"
+                            className="block text-gray-300 hover:text-construction-orange text-base break-words"
                             onClick={() => setIsMobileMenuOpen(false)}
                           >
                             {subItem.name}
@@ -185,9 +178,9 @@ export const Header = () => {
                     )}
                   </div>
                 ))}
-                <Button 
+                <Button
                   asChild
-                  className="btn-construction self-start mt-4 px-6 py-3 text-lg"
+                  className="btn-construction self-start mt-4 px-6 py-2 sm:py-3 text-lg whitespace-nowrap"
                 >
                   <Link to="/contact" onClick={() => setIsMobileMenuOpen(false)}>
                     Contact Us
